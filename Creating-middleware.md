@@ -1,25 +1,25 @@
 # Overview
-Middleware has to collect all endpoint calls at test run, structurize them and send it afterwards
+Middleware has to collect all endpoint calls at test run, structurize them and send afterwards to Watchdocs.io for further analysis. It should allow a user to specify his APP_ID and APP_SECRET to be recognised within Watchdocs.io system. The system will track new changes and notify a user. All endpoints not used within test run will remain untouched.
 
 # Creating Report
 ## Report structure
-Following structure contains a list of Endpoint calls that are going to send in batch (for performance reasons).
+Following structure contains a list of API calls that are going to be sent in batch (for performance reasons).
 
     [
       {
         "endpoint": "/users/:id", // URL Route with params in ':param_name' format
         "request": {
-          "method": "GET", // HTTP Method (String Enum: "GET", "POST", "PUT", "PATCH", "DELETE")
+          "method": "POST", // HTTP Method (String Enum: "GET", "POST", "PUT", "PATCH", "DELETE")
           "headers": [ "JWT" ], // List of headers (Array of Strings)
-          "body": { SANITISED_REQUEST_BODY } // See more in Body Sanitisation
+          "body": { "username": "string" } // SANITISED_REQUEST_BODY - See more in Body Sanitisation
         },
         "response": {
           "status": 200, // HTTP Status Code (Integer)
           "headers": [ "EXPIRATION" ], // List of headers (Array of Strings)
-          "body": { SANITISED_RESPONSE_BODY } // See more in Body Sanitisation
+          "body": { "username": "string"} // SANITISED_RESPONSE_BODY - See more in Body Sanitisation
         }
       },
-      ... // Other endpoints to send in batch
+      ... // Reft of API calls
     ]
 
 ### Body sanitisation
@@ -59,8 +59,8 @@ SANITISED_REQUEST_BODY (after):
 Send prepared report in JSON format to `(POST) https://watchdocs-api.herokuapp.com/api/v1/reports` (Note: it may be a good idea to allow user to parameterize this URL) with `basic_auth`:
 
     {
-      "username": USER_NAME
-      "password": USER_PASSWORD
+      "username": APP_ID
+      "password": APP_SECRET
     }
 
 # Checklist
@@ -68,3 +68,4 @@ Send prepared report in JSON format to `(POST) https://watchdocs-api.herokuapp.c
 - I'm sending them in batches
 - I'm sanitising values in JSON bodies
 - I'm transforming endpoint URL to present params in `:param_name` format
+- I'm informing user that Report has been sent
