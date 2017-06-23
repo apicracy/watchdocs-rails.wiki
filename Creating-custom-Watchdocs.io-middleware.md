@@ -68,7 +68,7 @@ _CURL example:_
 
 # Checklist
 - I'm collecting only JSON requests/responses
-- I'm sending them in batches
+- I'm sending them in batches at test run
 - I'm sanitising values in JSON bodies
 - I'm transforming endpoint URL to present params in `:param_name` format
 - I'm informing user that Report has been sent
