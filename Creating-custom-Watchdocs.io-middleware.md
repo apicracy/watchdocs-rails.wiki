@@ -1,5 +1,5 @@
 # Overview
-Middleware has to intercept all JSON API calls at test run, structurize them and send afterwards to Watchdocs.io for further analysis. It should allow a user to specify his _APP_ID_ and _APP_SECRET_ to be recognised within Watchdocs.io system. The system will track new changes and notify a user. All endpoints not used within test run will remain untouched.
+Middleware has to intercept all JSON API calls at test run, transform them and send afterwards to Watchdocs.io for further analysis. It should allow a user to specify his _APP_ID_ and _APP_SECRET_ to be recognised within Watchdocs.io system. The system will track new changes and notify a user. All endpoints not used within test run will remain untouched.
 
 # Creating Report
 ## Report structure
