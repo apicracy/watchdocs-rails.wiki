@@ -20,15 +20,15 @@ Following structure contains a list of API calls that are going to be sent in ba
         "endpoint": "/users/:id", // URL Route with params in ':param_name' format
         "request": {
           "method": "POST", // HTTP Method (String Enum: "GET", "POST", "PUT", "PATCH", "DELETE")
-          "body": { "username": "string" } // SANITISED_REQUEST_BODY - See more in Body Sanitisation
-          "query_string_params": { "id": "string", "page": { "id": "integer", "next": "integer"} } 
+          "body": { "username": "string" } // SANITISED_REQUEST_BODY - See more in Body sanitisation
+          "query_string_params": { "id": "string" } // QUERY_STRINGS - See more in Query strings structure
         },
         "response": {
           "status": 200, // HTTP Status Code (Integer)
-          "body": { "username": "string"} // SANITISED_RESPONSE_BODY - See more in Body Sanitisation
+          "body": { "username": "string"} // SANITISED_RESPONSE_BODY - See more in Body sanitisation
         }
       },
-      ... // Reft of API calls
+      ... // Rest of API calls
     ]
 
 ### Body sanitisation
@@ -64,6 +64,22 @@ _SANITISED_REQUEST_BODY (after):_
       }
     ]
 
+### Query strings structure
+As URL query strings can be more complicated and nested, we need to parse them to following structure:
+
+example URL: `/login?rapidView=9&view=detail&selectedIssue=TUT-228&sort[column]=12&sort[order]=ASC`
+result structure:
+
+    {
+       "rapidView": "number",
+       "view": "string",
+       "selectedIssue": "string",
+       "sort": {
+         "column": "number",
+         "order": "string"
+       }
+     }
+
 ## Report submission
 Send prepared report in JSON format to `(POST) https://watchdocs-api.herokuapp.com/api/v1/reports` (Note: it may be a good idea to allow user to parameterize this URL) with `basic_auth` where username is _APP_ID_ and password is _APP_SECRET_
 
@@ -73,6 +89,7 @@ _CURL example:_
       --verbose
       --data 'REPORT_DATA'
       --user 'APP_ID:APP_SECRET'
+      --header "Content-Type: application/json"
       --request "POST" "https://watchdocs-api.herokuapp.com/api/v1/reports"
 
 # Checklist
