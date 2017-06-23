@@ -102,3 +102,6 @@ _CURL example:_
 - I'm sanitising values in JSON bodies
 - I'm transforming endpoint URL to present params in `:param_name` format
 - I'm informing user that Report has been sent
+
+Implementations:
+* https://github.com/apicracy/watchdocs-rails - watchdocs gem for Ruby on Rails
