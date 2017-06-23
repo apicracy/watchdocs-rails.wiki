@@ -22,7 +22,7 @@ Following structure contains a list of Endpoint calls that are going to send in 
       ... // Other endpoints to send in batch
     ]
 
-## Body sanitisation
+### Body sanitisation
 For security reasons, we can not transfer actual recorded values. Instead, we're preserving body structure, but every value is being changed to reflect its type as per example below:
 
 REQUEST_BODY (before):
