@@ -1,5 +1,5 @@
 # Overview
-Middleware has to collect all endpoint calls at test run, structurize them and send afterwards to Watchdocs.io for further analysis. It should allow a user to specify his _APP_ID_ and _APP_SECRET_ to be recognised within Watchdocs.io system. The system will track new changes and notify a user. All endpoints not used within test run will remain untouched.
+Middleware has to intercept all JSON API calls at test run, structurize them and send afterwards to Watchdocs.io for further analysis. It should allow a user to specify his _APP_ID_ and _APP_SECRET_ to be recognised within Watchdocs.io system. The system will track new changes and notify a user. All endpoints not used within test run will remain untouched.
 
 # Creating Report
 ## Report structure
@@ -10,12 +10,10 @@ Following structure contains a list of API calls that are going to be sent in ba
         "endpoint": "/users/:id", // URL Route with params in ':param_name' format
         "request": {
           "method": "POST", // HTTP Method (String Enum: "GET", "POST", "PUT", "PATCH", "DELETE")
-          "headers": [ "JWT" ], // List of headers (Array of Strings)
           "body": { "username": "string" } // SANITISED_REQUEST_BODY - See more in Body Sanitisation
         },
         "response": {
           "status": 200, // HTTP Status Code (Integer)
-          "headers": [ "EXPIRATION" ], // List of headers (Array of Strings)
           "body": { "username": "string"} // SANITISED_RESPONSE_BODY - See more in Body Sanitisation
         }
       },
