@@ -25,7 +25,7 @@ Following structure contains a list of API calls that are going to be sent in ba
 ### Body sanitisation
 For security reasons, we can not transfer actual recorded values. Instead, we're preserving body structure, but every value is being changed to reflect its type as per example below:
 
-REQUEST_BODY (before):
+_REQUEST_BODY (before):_
 
     [
       {
@@ -40,7 +40,7 @@ REQUEST_BODY (before):
       }
     ]
 
-SANITISED_REQUEST_BODY (after):
+_SANITISED_REQUEST_BODY (after):_
 
     [
       {
