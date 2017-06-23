@@ -1,3 +1,6 @@
+# Overview
+
+# Creating Report
 ## Report collecting
 Middleware has to collect all endpoint calls at test run, structurize them and send it afterwards in JSON form to `(POST) https://watchdocs-api.herokuapp.com/api/v1/reports` (Note: it may be a good idea to allow user to parameterize this URL) with `basic_auth`:
 
