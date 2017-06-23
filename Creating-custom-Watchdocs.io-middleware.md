@@ -11,6 +11,7 @@ Following structure contains a list of API calls that are going to be sent in ba
         "request": {
           "method": "POST", // HTTP Method (String Enum: "GET", "POST", "PUT", "PATCH", "DELETE")
           "body": { "username": "string" } // SANITISED_REQUEST_BODY - See more in Body Sanitisation
+          "query_string_params": { "id": "string", "page": { "id": "integer", "next": "integer"} } 
         },
         "response": {
           "status": 200, // HTTP Status Code (Integer)
