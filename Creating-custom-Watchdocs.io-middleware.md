@@ -67,7 +67,10 @@ _SANITISED_REQUEST_BODY (after):_
 ### Query strings structure
 As URL query strings can be more complicated and nested, we need to parse them to following structure:
 
-example URL: `/login?rapidView=9&view=detail&selectedIssue=TUT-228&sort[column]=12&sort[order]=ASC`
+example URL:
+    
+    /login?rapidView=9&view=detail&selectedIssue=TUT-228&sort[column]=12&sort[order]=ASC
+
 result structure:
 
     {
