@@ -1,7 +1,17 @@
-# Overview
-Middleware has to intercept all JSON API calls at test run, transform them and send afterwards to Watchdocs.io for further analysis. It should allow a user to specify his _APP_ID_ and _APP_SECRET_ to be recognised within Watchdocs.io system. The system will track new changes and notify a user. All endpoints not used within test run will remain untouched.
+# Watchdocs.io architecture overview
 
-# Creating Report
+Watchdocs.io generates documentation based on API calls recorded from within User application. Those recordings can be made on a test run (preferably) or on a running server (staging server suggested). Before sending recorded calls to Watchdocs.io they need to be slightly transformed to ensure highest security standards (avoid sending sensitive data outside user's system). The system will track new changes based on received reports and notify a user when Endpoint becomes outdated. All endpoints not used within test run will remain untouched.
+
+Middleware is a tool that allows you to connect your API to Watchdocs.io in order to get always up-to-date documentation. It has to be created for a technology you're using as this is the part that lives within your application. Middleware is responsible for:
+
+- recording JSON API calls
+- sanitising API call structure
+- sending recorded API calls in batches in form of a Report
+
+# Middleware for Reports generation
+
+Middleware should allow a user to specify his _APP_ID_ and _APP_SECRET_ to be recognised within Watchdocs.io system. Its installation should be restricted to a bare minimum. It should allow User to record API calls from a running server, or from running tests. All API calls should be formatted to Report structure and send on the Watchdocs.io reports endpoint.
+
 ## Report structure
 Following structure contains a list of API calls that are going to be sent in batch (for performance reasons).
 
