@@ -1,14 +1,7 @@
 # Overview
+Middleware has to collect all endpoint calls at test run, structurize them and send it afterwards
 
 # Creating Report
-## Report collecting
-Middleware has to collect all endpoint calls at test run, structurize them and send it afterwards in JSON form to `(POST) https://watchdocs-api.herokuapp.com/api/v1/reports` (Note: it may be a good idea to allow user to parameterize this URL) with `basic_auth`:
-
-    {
-      "username": USER_NAME
-      "password": USER_PASSWORD
-    }
-
 ## Report structure
 Following structure contains a list of Endpoint calls that are going to send in batch (for performance reasons).
 
@@ -61,6 +54,14 @@ SANITISED_REQUEST_BODY (after):
         }
       }
     ]
+
+## Report submission
+Send prepared report in JSON format to `(POST) https://watchdocs-api.herokuapp.com/api/v1/reports` (Note: it may be a good idea to allow user to parameterize this URL) with `basic_auth`:
+
+    {
+      "username": USER_NAME
+      "password": USER_PASSWORD
+    }
 
 # Checklist
 - I'm collecting only JSON requests/responses
