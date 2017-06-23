@@ -1,5 +1,5 @@
 # Overview
-Middleware has to collect all endpoint calls at test run, structurize them and send afterwards to Watchdocs.io for further analysis. It should allow a user to specify his APP_ID and APP_SECRET to be recognised within Watchdocs.io system. The system will track new changes and notify a user. All endpoints not used within test run will remain untouched.
+Middleware has to collect all endpoint calls at test run, structurize them and send afterwards to Watchdocs.io for further analysis. It should allow a user to specify his _APP_ID_ and _APP_SECRET_ to be recognised within Watchdocs.io system. The system will track new changes and notify a user. All endpoints not used within test run will remain untouched.
 
 # Creating Report
 ## Report structure
@@ -56,12 +56,15 @@ _SANITISED_REQUEST_BODY (after):_
     ]
 
 ## Report submission
-Send prepared report in JSON format to `(POST) https://watchdocs-api.herokuapp.com/api/v1/reports` (Note: it may be a good idea to allow user to parameterize this URL) with `basic_auth`:
+Send prepared report in JSON format to `(POST) https://watchdocs-api.herokuapp.com/api/v1/reports` (Note: it may be a good idea to allow user to parameterize this URL) with `basic_auth` where username is _APP_ID_ and password is _APP_SECRET_
 
-    {
-      "username": APP_ID
-      "password": APP_SECRET
-    }
+_CURL example:_
+
+    curl
+      --verbose
+      --data 'REPORT_DATA'
+      --user 'APP_ID:APP_SECRET'
+      --request "POST" "https://watchdocs-api.herokuapp.com/api/v1/reports"
 
 # Checklist
 - I'm collecting only JSON requests/responses
